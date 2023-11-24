@@ -29,18 +29,38 @@ Returns information about the map with the ID that is provided.
 
 ### Usage
 
-| Parameters | Type   | Error Type | Explanation | Error explanation                 |
-| ---------- | ------ | ---------- | ----------- | --------------------------------- |
-| id         | string | invalidid  | ID for map. | Returns when ID is empty or null. |
+| Parameters | Type   | Explanation | Limitations |
+| ---------- | ------ | ----------- | ----------- |
+| id         | string | ID for map. |
 
 ### Returns
 
-| Status         | Status type | Type    | Explanation                                     |
-| -------------- | ----------- | ------- | ----------------------------------------------- |
-| invalidid      | error       | string  | Refer to usage.                                 |
+| Status         | Status type | Type    | Explanation                                     | Releated parameter |
+| -------------- | ----------- | ------- | ----------------------------------------------- | ------------------ |
+| invalidid      | error       | string  | Returns when ID is empty or null.               | id                 |
 | false          | error       | boolean | Returns when map with provided ID is not found. |
-| fetcherror     | error       | string  | Refer to fetcherror in page.                    |
-| unhandlederror | error       | string  | Refer to unhandederror in page.                 |
+| fetcherror     | error       | string  | Refer to fetcherror in common return values.    |
+| unhandlederror | error       | string  | Refer to unhandederror in common return values. |
 | true           | success     | boolean | Returns when map has been found.                |
 
 # getMapInfoFromList()
+
+Returns all maps that are in the provided array. Doesn't fail when some IDs are invalid.
+
+### Usage
+
+| Parameters | Type  | Explanation       | Limitations                        |
+| ---------- | ----- | ----------------- | ---------------------------------- |
+| idList     | array | Array of map IDs. | Array can't have more than 50 IDs. |
+
+### Returns
+
+| Status         | Status type | Type    | Explanation                                           | Releated parameter |
+| -------------- | ----------- | ------- | ----------------------------------------------------- | ------------------ |
+| notanarray     | error       | string  | Returns when the provided parameter is not an array.  | idList             |
+| emptyarray     | error       | string  | Returns when the provided array is empty.             | idList             |
+| toolargearray  | error       | string  | Returns when the provided array has more than 50 IDs. | idList             |
+| fetcherror     | error       | string  | Refer to fetcherror in common return values.          |
+| unhandlederror | error       | string  | Refer to unhandederror in common return values.       |
+| false          | error       | boolean | Returns when the provided array has no valid map IDs. |
+| true           | success     | boolean | Returns when the provided array has valid map IDs.    |
