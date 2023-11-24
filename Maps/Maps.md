@@ -72,9 +72,7 @@ Similar to getMapInfoFromList() but uses map hashes instead of map IDs. Also doe
 
 ### Usage
 
-| Parameters | Type  | Explanation          | Limitations                           | Required | Default value |
-| ---------- | ----- | -------------------- | ------------------------------------- | -------- | ------------- |
-| hashList   | array | Array of map hashes. | Array can't have more than 50 hashes. | yes      |
+| hashList | array | Array of map hashes. | Array can't have more than 50 hashes. | yes |
 
 ### Returns
 
@@ -87,3 +85,27 @@ Similar to getMapInfoFromList() but uses map hashes instead of map IDs. Also doe
 | unhandlederror | error       | string  | Refer to unhandederror in common return values.          |
 | false          | error       | boolean | Returns when the provided array has no valid map hashes. |
 | true           | success     | boolean | Returns when the provided array has valid map hashes.    |
+
+## getMapsFromUserID()
+
+Returns maps created by user linked to the userID.
+
+### Usage
+
+| Parameters | Type   | Explanation                            | Limitations                        | Required | Default value |
+| ---------- | ------ | -------------------------------------- | ---------------------------------- | -------- | ------------- |
+| userID     | number | Registered user's userID on BeatSaver. | Cannot be more than 9 characters.  | yes      |
+| page       | number | Page of the user's created maps.       | Cannot be more than 18 characters. | no       | 0             |
+
+### Returns
+
+| Status         | Status type | Type    | Explanation                                      | Related parameter |
+| -------------- | ----------- | ------- | ------------------------------------------------ | ----------------- |
+| invalidid      | error       | string  | Returns when userID is not a number.             | userID            |
+| toolongid      | error       | string  | Returns when userID is longer than 9 characters. | userID            |
+| toolongpage    | error       | string  | Returns when page is longer than 18 characters.  | page              |
+| invalidpage    | error       | string  | Returns when page is not a number.               | page              |
+| fetcherror     | error       | string  | Refer to fetcherror in common return values.     |
+| unhandlederror | error       | string  | Refer to unhandederror in common return values.  |
+| false          | error       | boolean | Returns when user's maps couldn't be found.      |
+| true           | error       | boolean | Returns when user's maps had been found.         |
