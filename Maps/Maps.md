@@ -43,7 +43,7 @@ Returns information about the map with the ID that is provided.
 | unhandlederror | error       | string  | Refer to unhandederror in common return values. |
 | true           | success     | boolean | Returns when map has been found.                |
 
-# getMapInfoFromList()
+## getMapInfoFromList()
 
 Returns all maps that are in the provided array. Doesn't fail when some IDs are invalid.
 
@@ -64,3 +64,26 @@ Returns all maps that are in the provided array. Doesn't fail when some IDs are 
 | unhandlederror | error       | string  | Refer to unhandederror in common return values.       |
 | false          | error       | boolean | Returns when the provided array has no valid map IDs. |
 | true           | success     | boolean | Returns when the provided array has valid map IDs.    |
+
+## getMapInfoFromHashList()
+
+Returns all maps that are in the provided array.
+Similar to getMapInfoFromList() but uses map hashes instead of map IDs. Also doesn't fail when there are some invalid hashes.
+
+### Usage
+
+| Parameters | Type  | Explanation          | Limitations                           | Required | Default value |
+| ---------- | ----- | -------------------- | ------------------------------------- | -------- | ------------- |
+| hashList   | array | Array of map hashes. | Array can't have more than 50 hashes. | yes      |
+
+### Returns
+
+| Status         | Status type | Type    | Explanation                                              | Related parameter |
+| -------------- | ----------- | ------- | -------------------------------------------------------- | ----------------- |
+| notanarray     | error       | string  | Returns when the provided parameter is not an array.     | hashList          |
+| emptyarray     | error       | string  | Returns when the provided array is empty.                | hashList          |
+| toolargearray  | error       | string  | Returns when the provided array has more than 50 hashes. | hashList          |
+| fetcherror     | error       | string  | Refer to fetcherror in common return values.             |
+| unhandlederror | error       | string  | Refer to unhandederror in common return values.          |
+| false          | error       | boolean | Returns when the provided array has no valid map hashes. |
+| true           | success     | boolean | Returns when the provided array has valid map hashes.    |
