@@ -72,7 +72,9 @@ Similar to getMapInfoFromList() but uses map hashes instead of map IDs. Also doe
 
 ### Usage
 
-| hashList | array | Array of map hashes. | Array can't have more than 50 hashes. | yes |
+| Parameters | Type  | Explanation          | Limitations                           | Required | Default value |
+| ---------- | ----- | -------------------- | ------------------------------------- | -------- | ------------- |
+| hashList   | array | Array of map hashes. | Array can't have more than 50 hashes. | yes      |
 
 ### Returns
 
