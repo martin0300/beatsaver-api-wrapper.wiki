@@ -110,4 +110,57 @@ Returns maps created by user linked to the userID.
 | fetcherror     | error       | string  | Refer to fetcherror in common return values.     |
 | unhandlederror | error       | string  | Refer to unhandederror in common return values.  |
 | false          | error       | boolean | Returns when user's maps couldn't be found.      |
-| true           | error       | boolean | Returns when user's maps had been found.         |
+| true           | success     | boolean | Returns when user's maps had been found.         |
+
+## getCollaborationMapsFromUserID()
+
+Returns maps that the user linked to the userID contributed to.
+
+### Usage
+
+| Parameters | Type   | Explanation                                                     | Limitations                               | Required | Default value |
+| ---------- | ------ | --------------------------------------------------------------- | ----------------------------------------- | -------- | ------------- |
+| userID     | number | Registered user's userID on Beatsaver.                          | Cannot be more than 9 characters.         | yes      |
+| pageSize   | number | Number of maps to return.                                       | Cannot be more than 9 characters.         | no       | 20            |
+| before     | string | Return maps before this date. Format: YYYY-MM-DDTHH:MM:SS+00:00 | Minimum year is 1970 and maximum is 9999. | no       | null          |
+
+### Returns
+
+| Status          | Status type | Type    | Explanation                                           | Related parameter |
+| --------------- | ----------- | ------- | ----------------------------------------------------- | ----------------- |
+| invalidid       | error       | string  | Returns when userID is not a number.                  | userID            |
+| toolongid       | error       | string  | Returns when userID is longer than 9 characters.      | userID            |
+| toolongpagesize | error       | string  | Returns when pageSize is longer than 9 characters.    | pageSize          |
+| invalidpagesize | error       | string  | Returns when pageSize is not a number.                | pageSize          |
+| invaliddate     | error       | string  | Returns when before date isn't in the correct format. | before            |
+| fetcherror      | error       | string  | Refer to fetcherror in common return values.          |
+| unhandlederror  | error       | string  | Refer to unhandederror in common return values.       |
+| false           | error       | boolean | Returns when no maps are found.                       |
+| true            | success     | boolean | Returns when maps had been found.                     |
+
+## getLatestMaps()
+
+Returns the latest maps according to the filters.
+
+### Usage
+
+| Parameters | Type    | Explanation                                                                             | Limitations                               | Required | Default value |
+| ---------- | ------- | --------------------------------------------------------------------------------------- | ----------------------------------------- | -------- | ------------- |
+| after      | string  | Return maps after this date. Format: YYYY-MM-DDTHH:MM:SS+00:00                          | Minimum year is 1970 and maximum is 9999. | no       | null          |
+| before     | string  | Return maps before this date. Format: YYYY-MM-DDTHH:MM:SS+00:00                         | Minimum year is 1970 and maximum is 9999. | no       | null          |
+| automapper | boolean | Include maps that are created using an auto mapper.                                     |                                           | no       | null          |
+| pageSize   | number  | Number of maps to return.                                                               | Cannot be more than 9 characters.         | no       | 20            |
+| sort       | string  | Sort maps by sort options. (FIRST_PUBLISHED, UPDATED, LAST_PUBLISHED, CREATED, CURATED) | Must be one of the provided sort options. | no       | null          |
+
+### Returns
+
+| Status            | Status type | Type    | Explanation                                             | Related parameter |
+| ----------------- | ----------- | ------- | ------------------------------------------------------- | ----------------- |
+| invalidautomapper | error       | string  | Returns when automapper is not a boolean.               | automapper        |
+| invalidbeforedate | error       | string  | Returns when before date isn't in the correct format.   | before            |
+| invalidafterdate  | error       | string  | Returns when after date isn't in the correct format.    | after             |
+| invalidpagesize   | error       | string  | Returns when pageSize is not a number.                  | pageSize          |
+| toolongpagesize   | error       | string  | Returns when pageSize is longer than 9 characters.      | pageSize          |
+| invalidsort       | error       | string  | Returns when sort is not one of the valid sort options. | sort              |
+| false             | error       | boolean | Returns when no maps are found.                         |
+| true              | success     | boolean | Returns when maps had been found.                       |
