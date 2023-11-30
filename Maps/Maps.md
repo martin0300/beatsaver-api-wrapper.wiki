@@ -6,7 +6,7 @@ This page is documentation for the Maps API for BeatSaver. All methods return an
 
 ## unhandledError
 
-Returns when the library runs into an unhandled error. **This only raises an error when debug is enabled/in the beta branch. This behaviour is disabled in the release/main branch. When debug is disabled it returns an unhandlederror status and the error data in the data property.**
+Returns when the library runs into an unhandled error. **This only raises an error when debug is enabled/in the beta branch. This behaviour is disabled in the release/main branch. When debug is disabled it returns an unhandlederror status and the error data in the data property.** Please report these unhandled errors into the issue tracker in the project repository.
 
 ## fetchError
 
@@ -162,5 +162,28 @@ Returns the latest maps according to the filters.
 | invalidpagesize   | error       | string  | Returns when pageSize is not a number.                  | pageSize          |
 | toolongpagesize   | error       | string  | Returns when pageSize is longer than 9 characters.      | pageSize          |
 | invalidsort       | error       | string  | Returns when sort is not one of the valid sort options. | sort              |
+| fetcherror        | error       | string  | Refer to fetcherror in common return values.            |
+| unhandlederror    | error       | string  | Refer to unhandederror in common return values.         |
 | false             | error       | boolean | Returns when no maps are found.                         |
 | true              | success     | boolean | Returns when maps had been found.                       |
+
+## getMapsByPlayCount()
+
+Returns maps by play count. (Not currently tracked according to the api docs.)
+
+### Usage
+
+| Parameters | Type   | Explanation                | Limitations                        | Required | Default value |
+| ---------- | ------ | -------------------------- | ---------------------------------- | -------- | ------------- |
+| page       | number | Page of the returned maps. | Cannot be more than 18 characters. | no       | 0             |
+
+### Returns
+
+| Status         | Status type | Type    | Explanation                                           | Related parameter |
+| -------------- | ----------- | ------- | ----------------------------------------------------- | ----------------- |
+| invalidpage    | error       | string  | Returns when page is not a number.                    | page              |
+| toolongpage    | error       | string  | Returns when page is longer than 18 characters.       | page              |
+| fetcherror     | error       | string  | Refer to fetcherror in common return values.          |
+| unhandlederror | error       | string  | Refer to unhandederror in common return values.       |
+| false          | error       | boolean | Returns when no maps are found on the current page.   |
+| true           | success     | boolean | Returns when maps had been found on the current page. |
