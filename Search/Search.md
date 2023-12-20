@@ -68,3 +68,50 @@ Searches maps according to filters on BeatSaver.
 | excluded   | array | Tags that are excluded from the search results. Doesn't need "!".                                                             |                                                                                      | no       |
 | tags       | array | Tags to search for.                                                                                                           |                                                                                      | no       |
 | or         | array | Search for maps that have either the first or the second tag. Also can use exclude using "!" at the start of one of the tags. | Tags need to be in an array and most have two items in it. Example: ["tag1", "tag2"] | no       |
+
+### Returns
+
+| Status             | Status type | Type    | Explanation                                                                                      | Related parameter |
+| ------------------ | ----------- | ------- | ------------------------------------------------------------------------------------------------ | ----------------- |
+| invalidautomapper  | error       | string  | Returns when automapper is not a boolean.                                                        | automapper        |
+| invalidchroma      | error       | string  | Returns when chroma is not a boolean.                                                            | chroma            |
+| invalidcinema      | error       | string  | Returns when cinema is not a boolean.                                                            | cinema            |
+| invalidcurated     | error       | string  | Returns when curated is not a boolean.                                                           | curated           |
+| invalidfullspread  | error       | string  | Returns when fullSpread is not a boolean.                                                        | fullSpread        |
+| invalidme          | error       | string  | Returns when me is not a boolean.                                                                | me                |
+| invalidnoodle      | error       | string  | Returns when noodle is not a boolean.                                                            | noodle            |
+| invalidranked      | error       | string  | Returns when ranked is not a boolean.                                                            | ranked            |
+| invalidverified    | error       | string  | Returns when verified is not a boolean.                                                          | verified          |
+| invalidfromdate    | error       | string  | Returns when from date is not in the correct format.                                             | from              |
+| invalidtodate      | error       | string  | Returns when to date is not in the correct format.                                               | to                |
+| invalidmaxbpm      | error       | string  | Returns when maxBpm is not a number.                                                             | maxBpm            |
+| invalidminbpm      | error       | string  | Returns when minBpm is not a number.                                                             | minBpm            |
+| invalidmaxnps      | error       | string  | Returns when maxNps is not a number.                                                             | maxNps            |
+| invalidminnps      | error       | string  | Returns when minNps is not a number.                                                             | minNps            |
+| invalidmaxrating   | error       | string  | Returns when maxRating is not a number.                                                          | maxRating         |
+| invalidminrating   | error       | string  | Returns when minRating is not a number.                                                          | minRating         |
+| invalidmaxduration | error       | string  | Returns when maxDuration is not a number.                                                        | maxDuration       |
+| invalidminduration | error       | string  | Returns when minDuration is not a number.                                                        | minDuration       |
+| invalidpage        | error       | string  | Returns when page is not a number.                                                               | page              |
+| toolongpage        | error       | string  | Returns when page is longer than 18 characters.                                                  | page              |
+| toolongmaxduration | error       | string  | Returns when maxDuration is longer than 9 characters.                                            | maxDuration       |
+| toolongminduration | error       | string  | Returns when minDuration is longer than 9 characters.                                            | minDuration       |
+| invalidquery       | error       | string  | Returns when query is not a string or empty.                                                     | query             |
+| invalidtags        | error       | string  | Refer to the tag returns section with the error data provided in the data property.              | tags              |
+| invalidsortorder   | error       | string  | Returns when sortOrder is not one of the specified options. (Latest, Relevance, Rating, Curated) | sortOrder         |
+| fetcherror         | error       | string  | Refer to fetcherror in common return values.                                                     |
+| unhandlederror     | error       | string  | Refer to unhandederror in common return values.                                                  |
+| false              | error       | boolean | Returns when no maps are found with the filters/on the current page/with the query.              |
+| true               | success     | boolean | Returns when there are maps found with the filters/on the current page/with the query.           |
+
+### Tag returns
+
+| Tag type    | Error type       | Type   | Explanation                                                               | Related parameter |
+| ----------- | ---------------- | ------ | ------------------------------------------------------------------------- | ----------------- |
+| tag         | string           | string | One of the elements in tags is not a string.                              | tags              |
+| tag         | emptystring      | string | One of the elements in tags is an empty string.                           | tags              |
+| excludedTag | string           | string | One of the elements in excluded is not a string.                          | excluded          |
+| excludedTag | emptystring      | string | One of the elements in excluded is an empty string.                       | excluded          |
+| orTag       | insufficientdata | string | One of the arrays in the or array doesn't have two elements.              | or                |
+| orTag       | string           | string | One of the arrays in the or array has an element that is not a string.    | or                |
+| orTag       | emptystring      | string | One of the arrays in the or array has an element that is an empty string. | or                |
