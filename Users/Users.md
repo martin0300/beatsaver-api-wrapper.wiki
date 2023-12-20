@@ -50,9 +50,9 @@ Gets user accounts from an array of user IDs.
 
 ### Usage
 
-| Parameters | Type  | Explanation        | Limitations                        | Required | Default value |
-| ---------- | ----- | ------------------ | ---------------------------------- | -------- | ------------- |
-| idList     | array | Array of user IDs. | Array can't have for than 664 IDs. | yes      |
+| Parameters | Type  | Explanation        | Limitations                         | Required | Default value |
+| ---------- | ----- | ------------------ | ----------------------------------- | -------- | ------------- |
+| idList     | array | Array of user IDs. | Array can't have more than 664 IDs. | yes      |
 
 ### Returns
 
