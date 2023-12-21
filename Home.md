@@ -1,6 +1,6 @@
 # Info
 
-Welcome to the beatsaver-api-wrapper wiki! Here you can find all the documentation for beatsaver-api-wrapper. **This documentation is a work in progress. Examples are coming soon. If you find something wrong with the documentation or want some more info on methods or other stuff you can open an issue or contact me.**
+Welcome to the beatsaver-api-wrapper wiki! Here you can find all the documentation for beatsaver-api-wrapper. **This documentation is a work in progress. Examples are coming soon. If you find something wrong with the documentation or want some more info on methods or other stuff you can open an issue or [contact me](#contact-info).**
 
 # Documentation
 
@@ -15,7 +15,7 @@ For more detailed information see the [BeatSaver API documentation](https://api.
 # API Information
 
 Data is provided by the [BeatSaver](https://beatsaver.com) Public API (api.beatsaver.com).\
-This API wrapper is based on the [BeatSaver API documentation](https://api.beatsaver.com/docs/index.html?url=./swagger.json).\
+This API wrapper is based on the [BeatSaver API documentation](https://api.beatsaver.com/docs/index.html?url=./swagger.json).
 
 The API wrapper only uses axios as a dependency for maximum compatibility with NodeJS or webbrowsers.\
 Other helper methods will be added later. This is to get data easier instead of the raw API data but raw data will always be an option.\
