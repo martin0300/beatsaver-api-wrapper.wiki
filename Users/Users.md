@@ -44,6 +44,22 @@ Gets registered user's account linked to the ID.
 | false          | error       | boolean | Returns when user is not found.                  |
 | true           | success     | boolean | Returns when user has been found.                |
 
+### Example
+
+#### Usage
+
+Example userID:
+
+-   userID 58338: Joetastic (https://beatsaver.com/profile/58338)
+
+```
+var response = await bsAPI.getUserByID(58338)
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [UserDetail](https://github.com/martin0300/beatsaver-api-wrapper/wiki/UserDetail)
+
 ## getUsersFromIDList()
 
 Gets user accounts from an array of user IDs.
