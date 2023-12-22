@@ -18,7 +18,7 @@ You can find all data responses that the API can return [here](#contents). This 
 
 ## Response example
 
-**The data won't be MapDetail instead it will be the response model MapDetail. This is just an example.**
+**The data won't be MapDetail instead it will be the response model [MapDetail](https://github.com/martin0300/beatsaver-api-wrapper/wiki/MapDetail). This is just an example.**
 
 ```json
 {"status": true, "data": MapDetail}
