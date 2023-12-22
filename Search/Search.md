@@ -73,7 +73,7 @@ Searches maps according to filters on BeatSaver.
 
 | Status             | Status type | Type    | Explanation                                                                                      | Related parameter |
 | ------------------ | ----------- | ------- | ------------------------------------------------------------------------------------------------ | ----------------- |
-| invalidautomapper  | error       | string  | Returns when automapper is not a boolean.                                                        | automapper        |
+| invalidautomapper  | error       | string  | Returns when automapper is not a boolean or null.                                                | automapper        |
 | invalidchroma      | error       | string  | Returns when chroma is not a boolean.                                                            | chroma            |
 | invalidcinema      | error       | string  | Returns when cinema is not a boolean.                                                            | cinema            |
 | invalidcurated     | error       | string  | Returns when curated is not a boolean.                                                           | curated           |
@@ -115,3 +115,41 @@ Searches maps according to filters on BeatSaver.
 | orTag       | insufficientdata | string | One of the arrays in the or array doesn't have two elements.              | or                |
 | orTag       | string           | string | One of the arrays in the or array has an element that is not a string.    | or                |
 | orTag       | emptystring      | string | One of the arrays in the or array has an element that is an empty string. | or                |
+
+### Example
+
+#### Usage
+
+```
+var response = await bsAPI.searchMaps(0, "test", {
+    automapper: null,
+    chroma: false,
+    cinema: false,
+    curated: false,
+    fullSpread: false,
+    me: false,
+    noodle: false,
+    ranked: false,
+    verified: false,
+    from: "2021-10-20T15:30:00+00:00",
+    to: "2023-10-20T15:30:00+00:00",
+    maxBpm: 250,
+    minBpm: 90,
+    maxDuration: 300,
+    minDuration: 120,
+    maxNps: 2,
+    minNps: 1,
+    maxRating: 10,
+    minRating: 0,
+    sortOrder: "Latest",
+    tags: {
+        excluded: ["anime"],
+        tags: ["rock"],
+        or: [["accuracy", "pop"]],
+    },
+});
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [SearchResponse](https://github.com/martin0300/beatsaver-api-wrapper/wiki/SearchResponse)
