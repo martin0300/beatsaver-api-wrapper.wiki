@@ -115,3 +115,27 @@ Gets playlist by playlist ID.
 | unhandlederror | error       | string  | Refer to unhandederror in common return values.      |
 | false          | error       | boolean | Returns when no playlist has been found with the ID. |
 | true           | success     | boolean | Returns when playlist has been found with the ID.    |
+
+## getPlaylistsByUserID()
+
+Gets all playlists created by the user linked to the userID.
+
+### Usage
+
+| Parameters | Type   | Explanation               | Limitations                        | Required | Default value |
+| ---------- | ------ | ------------------------- | ---------------------------------- | -------- | ------------- |
+| userID     | number | ID for user on BeatSaver. | Cannot be more than 9 characters.  | yes      |
+| page       | number | Page of the results.      | Cannot be more than 18 characters. | no       | 0             |
+
+### Returns
+
+| Status         | Status type | Type   | Explanation                                                          | Related parameter |
+| -------------- | ----------- | ------ | -------------------------------------------------------------------- | ----------------- |
+| invalidid      | error       | string | Returns when userID is not a number.                                 | userID            |
+| invalidpage    | error       | string | Returns when page is not a number.                                   | page              |
+| toolongid      | error       | string | Returns when userID is longer than 9 characters.                     | userID            |
+| toolongpage    | error       | string | Returns when page is longer than 18 characters.                      | page              |
+| fetcherror     | error       | string | Refer to fetcherror in common return values.                         |
+| unhandlederror | error       | string | Refer to unhandederror in common return values.                      |
+| false          | error       | string | Returns when no playlists have been found or the user doesn't exist. |
+| true           | success     | string | Returns when playlists have been found.                              |
