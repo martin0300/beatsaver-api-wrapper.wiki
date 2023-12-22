@@ -1,6 +1,20 @@
 # Info
 
-Welcome to the beatsaver-api-wrapper wiki! Here you can find all the documentation for beatsaver-api-wrapper. **This documentation is a work in progress. Examples are coming soon. If you find something wrong with the documentation or want some more info on methods or other stuff you can open an issue or [contact me](#contact-info).**
+Welcome to the beatsaver-api-wrapper wiki! Here you can find all the documentation for beatsaver-api-wrapper. **If you find something wrong with the documentation or want some more info on methods or other stuff you can open an issue or [contact me](#contact-info).**
+
+# Example
+
+**The `index.mjs` import will be changed once the library is published on npm!**
+
+```js
+import BeatSaverAPI from "./index.mjs";
+
+var bsAPI = new BeatSaverAPI("bsAPIExample/1.0");
+
+var response = await bsAPI.getMapInfo("9e11");
+
+console.log(response);
+```
 
 # Documentation
 
@@ -11,6 +25,7 @@ For more detailed information see the [BeatSaver API documentation](https://api.
 -   [Users API](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Users)
 -   [Vote API](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Vote)
 -   [Playlists API](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Playlists)
+-   [Responses](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses)
 
 # API Information
 

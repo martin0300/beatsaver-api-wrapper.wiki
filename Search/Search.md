@@ -1,6 +1,6 @@
 # Search
 
-This page is documentation for the Search API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples.
+This page is documentation for the Search API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples. For more information refer to [responses](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses).
 
 # Common return values
 
@@ -120,7 +120,7 @@ Searches maps according to filters on BeatSaver.
 
 #### Usage
 
-```
+```js
 var response = await bsAPI.searchMaps(0, "test", {
     automapper: null,
     chroma: false,

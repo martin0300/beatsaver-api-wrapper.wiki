@@ -1,6 +1,6 @@
 # Users
 
-This page is documentation for the Users API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples.
+This page is documentation for the Users API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples. For more information refer to [responses](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses).
 
 # Common return values
 
@@ -52,8 +52,8 @@ Example userID:
 
 -   userID 58338: Joetastic (https://beatsaver.com/profile/58338)
 
-```
-var response = await bsAPI.getUserByID(58338)
+```js
+var response = await bsAPI.getUserByID(58338);
 ```
 
 #### Response
@@ -91,8 +91,8 @@ Example userIDs:
 -   userID 58338: Joetastic (https://beatsaver.com/profile/58338)
 -   userID 171598: martin0300 (https://beatsaver.com/profile/171598)
 
-```
-var response = await bsAPI.getUsersFromIDList([58338, 171598])
+```js
+var response = await bsAPI.getUsersFromIDList([58338, 171598]);
 ```
 
 #### Response
@@ -127,8 +127,8 @@ Example username:
 
 -   Joetastic (https://beatsaver.com/profile/58338)
 
-```
-var response = await bsAPI.getUserByName("Joetastic")
+```js
+var response = await bsAPI.getUserByName("Joetastic");
 ```
 
 #### Response

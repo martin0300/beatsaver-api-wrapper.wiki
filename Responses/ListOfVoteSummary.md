@@ -8,15 +8,15 @@ For more detailed information see ListOfVoteSummary model at [BeatSaver API Docs
 
 # Example response
 
-```
+```json
 [
-  {
-    "downvotes": 0,
-    "hash": "string",
-    "key64": "string",
-    "mapId": 0,
-    "score": 0,
-    "upvotes": 0
-  }
+    {
+        "downvotes": 0,
+        "hash": "string",
+        "key64": "string",
+        "mapId": 0,
+        "score": 0,
+        "upvotes": 0
+    }
 ]
 ```

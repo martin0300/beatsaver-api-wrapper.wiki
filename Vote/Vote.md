@@ -1,6 +1,6 @@
 # Vote
 
-This page is documentation for the Vote API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples.
+This page is documentation for the Vote API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples. For more information refer to [responses](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses).
 
 # Common return values
 
@@ -47,8 +47,8 @@ Gets votes since a set date.
 
 #### Usage
 
-```
-var response = await bsAPI.getVotes("2021-10-20T15:30:00+00:00")
+```js
+var response = await bsAPI.getVotes("2021-10-20T15:30:00+00:00");
 ```
 
 #### Response

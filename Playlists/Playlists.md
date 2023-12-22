@@ -1,6 +1,6 @@
 # Playlists
 
-This page is documentation for the Playlists API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples.
+This page is documentation for the Playlists API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples. For more information refer to [responses](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses).
 
 # Common return values
 
@@ -51,8 +51,8 @@ Gets latest uploaded playlists. You can also specify before and after dates and 
 
 #### Usage
 
-```
-var response = await bsAPI.getLatestPlaylists("2022-10-20T15:30:00+00:00", "2020-10-20T15:30:00+00:00", "UPDATED")
+```js
+var response = await bsAPI.getLatestPlaylists("2022-10-20T15:30:00+00:00", "2020-10-20T15:30:00+00:00", "UPDATED");
 ```
 
 #### Response
@@ -108,7 +108,7 @@ Searches playlists according to filters on BeatSaver. **For some reason the API 
 
 #### Usage
 
-```
+```js
 var response = await bsAPI.searchPlaylists(0, "test", {
     curated: false,
     includeEmpty: false,
@@ -157,8 +157,8 @@ Example playlistID:
 
 -   playlistID 82685: Teminite Pack by Alphabeat (https://beatsaver.com/playlists/82685)
 
-```
-var response = await bsAPI.getPlaylistByID(82685, 0)
+```js
+var response = await bsAPI.getPlaylistByID(82685, 0);
 ```
 
 #### Response
@@ -197,8 +197,8 @@ Example userID:
 
 -   userID 5122: Alphabeat (https://beatsaver.com/profile/5122)
 
-```
-var response = await bsAPI.getPlaylistsByUserID(5122, 0)
+```js
+var response = await bsAPI.getPlaylistsByUserID(5122, 0);
 ```
 
 #### Response

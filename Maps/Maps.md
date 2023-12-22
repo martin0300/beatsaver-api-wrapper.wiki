@@ -1,6 +1,6 @@
 # Maps
 
-This page is documentation for the Maps API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples.
+This page is documentation for the Maps API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples. For more information refer to [responses](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses).
 
 # Common return values
 
@@ -51,8 +51,8 @@ Example ID:
 
 -   ID 9e11: PhaseOne - Digital (ft. Periphery) mapped by nitronik.exe (https://beatsaver.com/maps/9e11)
 
-```
-var response = await bsAPI.getMapInfo("9e11")
+```js
+var response = await bsAPI.getMapInfo("9e11");
 ```
 
 #### Response
@@ -90,8 +90,8 @@ Example IDs:
 -   ID 9e11: PhaseOne - Digital (ft. Periphery) mapped by nitronik.exe (https://beatsaver.com/maps/9e11)
 -   ID 36693: Aweminus - ClublandLV mapped by spinposts (https://beatsaver.com/maps/36693)
 
-```
-var response = await bsAPI.getMapInfoFromList(["9e11", "36693"])
+```js
+var response = await bsAPI.getMapInfoFromList(["9e11", "36693"]);
 ```
 
 #### Response
@@ -130,8 +130,8 @@ Example hashes:
 -   Hash 60BD62BD5F0D2555BB001D5EA3D8E28FEC6F07CE: PhaseOne - Digital (ft. Periphery) mapped by nitronik.exe (https://beatsaver.com/maps/9e11)
 -   Hash 585302A75BA65628296B3029705A76DEC4D5A02B: Venjent - Create Machines mapped by Tsunami_Pro (https://beatsaver.com/maps/311cf)
 
-```
-var response = await bsAPI.getMapInfoFromHashList(["60BD62BD5F0D2555BB001D5EA3D8E28FEC6F07CE", "585302A75BA65628296B3029705A76DEC4D5A02B"])
+```js
+var response = await bsAPI.getMapInfoFromHashList(["60BD62BD5F0D2555BB001D5EA3D8E28FEC6F07CE", "585302A75BA65628296B3029705A76DEC4D5A02B"]);
 ```
 
 #### Response
@@ -170,8 +170,8 @@ Example userID:
 
 -   userID 58338: Joetastic (https://beatsaver.com/profile/58338)
 
-```
-var response = await bsAPI.getMapsFromUserID(58338, 0)
+```js
+var response = await bsAPI.getMapsFromUserID(58338, 0);
 ```
 
 #### Response
@@ -212,8 +212,8 @@ Example userID:
 
 -   userID 58338: Joetastic (https://beatsaver.com/profile/58338)
 
-```
-var response = await bsAPI.getCollaborationMapsFromUserID(58338, 20, "2021-10-20T15:30:00+00:00")
+```js
+var response = await bsAPI.getCollaborationMapsFromUserID(58338, 20, "2021-10-20T15:30:00+00:00");
 ```
 
 #### Response
@@ -253,8 +253,8 @@ Returns the latest maps according to the filters.
 
 #### Usage
 
-```
-var response = await bsAPI.getLatestMaps("2021-10-20T15:30:00+00:00", "2022-10-20T15:30:00+00:00", false, 20, "FIRST_PUBLISHED")
+```js
+var response = await bsAPI.getLatestMaps("2021-10-20T15:30:00+00:00", "2022-10-20T15:30:00+00:00", false, 20, "FIRST_PUBLISHED");
 ```
 
 #### Response
@@ -286,8 +286,8 @@ Returns maps by play count. (Not currently tracked according to the api docs.)
 
 #### Usage
 
-```
-var response = await bsAPI.getMapsByPlayCount(0)
+```js
+var response = await bsAPI.getMapsByPlayCount(0);
 ```
 
 #### Response
