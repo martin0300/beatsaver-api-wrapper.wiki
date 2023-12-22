@@ -47,13 +47,17 @@ Returns information about the map with the ID that is provided.
 
 #### Usage
 
+Example ID:
+
+-   ID 9e11: PhaseOne - Digital (ft. Periphery) mapped by nitronik.exe (https://beatsaver.com/maps/9e11)
+
 ```
 var response = await bsAPI.getMapInfo("9e11")
 ```
 
 #### Response
 
-Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: MapDetail
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [MapDetail](https://github.com/martin0300/beatsaver-api-wrapper/wiki/MapDetail)
 
 ## getMapInfoFromList()
 
@@ -77,6 +81,23 @@ Returns all maps that are in the provided array. Doesn't fail when some IDs are 
 | false          | error       | boolean | Returns when the provided array has no valid map IDs. |
 | true           | success     | boolean | Returns when the provided array has valid map IDs.    |
 
+### Example
+
+#### Usage
+
+Example IDs:
+
+-   ID 9e11: PhaseOne - Digital (ft. Periphery) mapped by nitronik.exe (https://beatsaver.com/maps/9e11)
+-   ID 36693: Aweminus - ClublandLV mapped by spinposts (https://beatsaver.com/maps/36693)
+
+```
+var response = await bsAPI.getMapInfoFromList(["9e11", "36693"])
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [MapDetail](https://github.com/martin0300/beatsaver-api-wrapper/wiki/MapDetail)
+
 ## getMapInfoFromHashList()
 
 Returns all maps that are in the provided array.
@@ -99,6 +120,23 @@ Similar to getMapInfoFromList() but uses map hashes instead of map IDs. Also doe
 | unhandlederror | error       | string  | Refer to unhandederror in common return values.          |
 | false          | error       | boolean | Returns when the provided array has no valid map hashes. |
 | true           | success     | boolean | Returns when the provided array has valid map hashes.    |
+
+### Example
+
+#### Usage
+
+Example hashes:
+
+-   Hash 60BD62BD5F0D2555BB001D5EA3D8E28FEC6F07CE: PhaseOne - Digital (ft. Periphery) mapped by nitronik.exe (https://beatsaver.com/maps/9e11)
+-   Hash 585302A75BA65628296B3029705A76DEC4D5A02B: Venjent - Create Machines mapped by Tsunami_Pro (https://beatsaver.com/maps/311cf)
+
+```
+var response = await bsAPI.getMapInfoFromHashList(["60BD62BD5F0D2555BB001D5EA3D8E28FEC6F07CE", "585302A75BA65628296B3029705A76DEC4D5A02B"])
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [MapDetail](https://github.com/martin0300/beatsaver-api-wrapper/wiki/MapDetail)
 
 ## getMapsFromUserID()
 
