@@ -47,9 +47,21 @@ Gets latest uploaded playlists. You can also specify before and after dates and 
 | false             | error       | string | Returns if no playlists are found.                         |
 | true              | success     | string | Returns if playlists are found.                            |
 
+### Example
+
+#### Usage
+
+```
+var response = await bsAPI.getLatestPlaylists("2022-10-20T15:30:00+00:00", "2020-10-20T15:30:00+00:00", "UPDATED")
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [PlaylistSearchResponse](https://github.com/martin0300/beatsaver-api-wrapper/wiki/PlaylistSearchResponse)
+
 ## searchPlaylists()
 
-Searches playlists according to filters on BeatSaver.
+Searches playlists according to filters on BeatSaver. **For some reason the API doesn't care about the dates and the max and minNps. This is a problem with the API not the wrapper because I tried it in the Swagger UI and it also didn't work. If you know the problem or the problem is fixed please open an issue or [contact me](https://github.com/martin0300/beatsaver-api-wrapper/wiki#contact-info).**
 
 ### Usage
 
@@ -91,6 +103,27 @@ Searches playlists according to filters on BeatSaver.
 | unhandlederror      | error       | string  | Refer to unhandederror in common return values.                                                      |
 | false               | error       | boolean | Returns when no playlists are found with the filters/on the current page/with the query.             |
 | true                | success     | boolean | Returns when there are playlists found with the filters/on the current page/with the query.          |
+
+### Example
+
+#### Usage
+
+```
+var response = await bsAPI.searchPlaylists(0, "test", {
+    curated: false,
+    includeEmpty: false,
+    verified: false,
+    from: "2020-10-20T15:30:00+00:00",
+    to: "2022-10-20T15:30:00+00:00",
+    maxNps: 2,
+    minNps: 1,
+    sortOrder: "Latest",
+});
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [PlaylistSearchResponse](https://github.com/martin0300/beatsaver-api-wrapper/wiki/PlaylistSearchResponse)
 
 ## getPlaylistByID()
 
@@ -139,3 +172,19 @@ Gets all playlists created by the user linked to the userID.
 | unhandlederror | error       | string | Refer to unhandederror in common return values.                      |
 | false          | error       | string | Returns when no playlists have been found or the user doesn't exist. |
 | true           | success     | string | Returns when playlists have been found.                              |
+
+### Example
+
+#### Usage
+
+Example userID:
+
+-   userID 5122: Alphabeat (https://beatsaver.com/profile/5122)
+
+```
+var response = await bsAPI.getPlaylistsByUserID(5122, 0)
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [PlaylistSearchResponse](https://github.com/martin0300/beatsaver-api-wrapper/wiki/PlaylistSearchResponse)
