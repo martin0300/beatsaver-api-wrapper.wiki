@@ -162,6 +162,22 @@ Returns maps created by user linked to the userID.
 | false          | error       | boolean | Returns when user's maps couldn't be found.      |
 | true           | success     | boolean | Returns when user's maps had been found.         |
 
+### Example
+
+#### Usage
+
+Example userID:
+
+-   userID 58338: Joetastic (https://beatsaver.com/profile/58338)
+
+```
+var response = await bsAPI.getMapsFromUserID(58338, 0)
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [SearchResponse](https://github.com/martin0300/beatsaver-api-wrapper/wiki/SearchResponse)
+
 ## getCollaborationMapsFromUserID()
 
 Returns maps that the user linked to the userID contributed to.
@@ -187,6 +203,22 @@ Returns maps that the user linked to the userID contributed to.
 | unhandlederror  | error       | string  | Refer to unhandederror in common return values.       |
 | false           | error       | boolean | Returns when no maps are found.                       |
 | true            | success     | boolean | Returns when maps had been found.                     |
+
+### Example
+
+#### Usage
+
+Example userID:
+
+-   userID 58338: Joetastic (https://beatsaver.com/profile/58338)
+
+```
+var response = await bsAPI.getCollaborationMapsFromUserID(58338, 20, "2021-10-20T15:30:00+00:00")
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [SearchResponse](https://github.com/martin0300/beatsaver-api-wrapper/wiki/SearchResponse)
 
 ## getLatestMaps()
 
@@ -217,6 +249,18 @@ Returns the latest maps according to the filters.
 | false             | error       | boolean | Returns when no maps are found.                         |
 | true              | success     | boolean | Returns when maps had been found.                       |
 
+### Example
+
+#### Usage
+
+```
+var response = await bsAPI.getLatestMaps("2021-10-20T15:30:00+00:00", "2022-10-20T15:30:00+00:00", false, 20, "FIRST_PUBLISHED")
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [SearchResponse](https://github.com/martin0300/beatsaver-api-wrapper/wiki/SearchResponse)
+
 ## getMapsByPlayCount()
 
 Returns maps by play count. (Not currently tracked according to the api docs.)
@@ -237,3 +281,15 @@ Returns maps by play count. (Not currently tracked according to the api docs.)
 | unhandlederror | error       | string  | Refer to unhandederror in common return values.       |
 | false          | error       | boolean | Returns when no maps are found on the current page.   |
 | true           | success     | boolean | Returns when maps had been found on the current page. |
+
+### Example
+
+#### Usage
+
+```
+var response = await bsAPI.getMapsByPlayCount(0)
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [SearchResponse](https://github.com/martin0300/beatsaver-api-wrapper/wiki/SearchResponse)
