@@ -1,6 +1,6 @@
 # Info
 
-Welcome to the beatsaver-api-wrapper wiki! Here you can find all the documentation for beatsaver-api-wrapper. **If you find something wrong with the documentation or want some more info on methods or other stuff you can open an issue or [contact me](#contact-info).**
+Welcome to the beatsaver-api-wrapper wiki! Here you can find all the documentation for beatsaver-api-wrapper. **If you find something wrong with the documentation or want some more info on methods or other stuff you can open an issue, create a [discussion](https://github.com/martin0300/beatsaver-api-wrapper/discussions) or [contact me](#contact-info).**
 
 # Example
 
