@@ -1,6 +1,6 @@
 # Vote
 
-This page is documentation for the Vote API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.**
+This page is documentation for the Vote API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples.
 
 # Common return values
 
@@ -42,3 +42,15 @@ Gets votes since a set date.
 | unhandlederror | error       | string  | Refer to unhandederror in common return values.       |
 | false          | error       | boolean | Returns when no maps are found since the since date.  |
 | true           | success     | boolean | Returns when maps are found since the since date.     |
+
+### Example
+
+#### Usage
+
+```
+var response = await bsAPI.getVotes("2021-10-20T15:30:00+00:00")
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [ListOfVoteSummary](https://github.com/martin0300/beatsaver-api-wrapper/wiki/ListOfVoteSummary)
