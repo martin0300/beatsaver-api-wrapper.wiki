@@ -1,6 +1,6 @@
 # Maps
 
-This page is documentation for the Maps API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.**
+This page is documentation for the Maps API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples.
 
 # Common return values
 
@@ -42,6 +42,18 @@ Returns information about the map with the ID that is provided.
 | fetcherror     | error       | string  | Refer to fetcherror in common return values.    |
 | unhandlederror | error       | string  | Refer to unhandederror in common return values. |
 | true           | success     | boolean | Returns when map has been found.                |
+
+### Example
+
+#### Usage
+
+```
+var response = await bsAPI.getMapInfo("9e11")
+```
+
+#### Response
+
+Refer to responses page. Response data type: MapDetail
 
 ## getMapInfoFromList()
 
