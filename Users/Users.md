@@ -82,6 +82,23 @@ Gets user accounts from an array of user IDs.
 | false          | error       | boolean | Returns when the provided array has no valid userIDs.  |
 | true           | success     | boolean | Returns when the provided array has valid userIDs.     |
 
+### Example
+
+#### Usage
+
+Example userIDs:
+
+-   userID 58338: Joetastic (https://beatsaver.com/profile/58338)
+-   userID 171598: martin0300 (https://beatsaver.com/profile/171598)
+
+```
+var response = await bsAPI.getUsersFromIDList([58338, 171598])
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [UserDetail](https://github.com/martin0300/beatsaver-api-wrapper/wiki/UserDetail)
+
 ## getUserByName()
 
 Gets registered user's account linked to the username.
@@ -101,3 +118,19 @@ Gets registered user's account linked to the username.
 | unhandlederror | error       | string  | Refer to unhandederror in common return values.   |
 | false          | error       | boolean | Returns when user is not not found.               |
 | true           | success     | boolean | Returns when user has been found.                 |
+
+### Example
+
+#### Usage
+
+Example username:
+
+-   Joetastic (https://beatsaver.com/profile/58338)
+
+```
+var response = await bsAPI.getUserByName("Joetastic")
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [UserDetail](https://github.com/martin0300/beatsaver-api-wrapper/wiki/UserDetail)
