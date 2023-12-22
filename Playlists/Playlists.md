@@ -90,4 +90,28 @@ Searches playlists according to filters on BeatSaver.
 | fetcherror          | error       | string  | Refer to fetcherror in common return values.                                                         |
 | unhandlederror      | error       | string  | Refer to unhandederror in common return values.                                                      |
 | false               | error       | boolean | Returns when no playlists are found with the filters/on the current page/with the query.             |
-| true                | error       | boolean | Returns when there are playlists found with the filters/on the current page/with the query.          |
+| true                | success     | boolean | Returns when there are playlists found with the filters/on the current page/with the query.          |
+
+## getPlaylistByID()
+
+Gets playlist by playlist ID.
+
+### Usage
+
+| Parameters | Type   | Explanation                   | Limitations                        | Required | Default value |
+| ---------- | ------ | ----------------------------- | ---------------------------------- | -------- | ------------- |
+| playlistID | number | ID for playlist on BeatSaver. | Cannot be more than 9 characters.  | yes      |
+| page       | number | Page of the results.          | Cannot be more than 18 characters. | no       | 0             |
+
+### Returns
+
+| Status         | Status type | Type    | Explanation                                          | Related parameter |
+| -------------- | ----------- | ------- | ---------------------------------------------------- | ----------------- |
+| invalidid      | error       | string  | Returns when playlistID is not a number.             | playlistID        |
+| invalidpage    | error       | string  | Returns when page is not a number.                   | page              |
+| toolongid      | error       | string  | Returns when playlistID is longer than 9 characters. | playlistID        |
+| toolongpage    | error       | string  | Returns when page is longer than 18 characters.      | page              |
+| fetcherror     | error       | string  | Refer to fetcherror in common return values.         |
+| unhandlederror | error       | string  | Refer to unhandederror in common return values.      |
+| false          | error       | boolean | Returns when no playlist has been found with the ID. |
+| true           | success     | boolean | Returns when playlist has been found with the ID.    |
