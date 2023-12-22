@@ -53,7 +53,7 @@ var response = await bsAPI.getMapInfo("9e11")
 
 #### Response
 
-Refer to responses page. Response data type: MapDetail
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: MapDetail
 
 ## getMapInfoFromList()
 
