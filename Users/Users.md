@@ -1,6 +1,6 @@
 # Users
 
-This page is documentation for the Users API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.**
+This page is documentation for the Users API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples.
 
 # Common return values
 

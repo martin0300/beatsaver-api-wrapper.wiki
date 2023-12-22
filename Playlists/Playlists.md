@@ -1,6 +1,6 @@
 # Playlists
 
-This page is documentation for the Playlists API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.**
+This page is documentation for the Playlists API for BeatSaver. All methods return an object with a status and data property. The data property always returns the raw api data when the call is successful. **This might change in later versions.** Wrapper is imported as bsAPI in all examples.
 
 # Common return values
 
@@ -148,6 +148,22 @@ Gets playlist by playlist ID.
 | unhandlederror | error       | string  | Refer to unhandederror in common return values.      |
 | false          | error       | boolean | Returns when no playlist has been found with the ID. |
 | true           | success     | boolean | Returns when playlist has been found with the ID.    |
+
+### Example
+
+#### Usage
+
+Example playlistID:
+
+-   playlistID 82685: Teminite Pack by Alphabeat (https://beatsaver.com/playlists/82685)
+
+```
+var response = await bsAPI.getPlaylistByID(82685, 0)
+```
+
+#### Response
+
+Refer to [responses page](https://github.com/martin0300/beatsaver-api-wrapper/wiki/Responses). Response data type: [PlaylistPage](https://github.com/martin0300/beatsaver-api-wrapper/wiki/PlaylistPage)
 
 ## getPlaylistsByUserID()
 
