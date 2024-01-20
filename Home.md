@@ -2,12 +2,18 @@
 
 Welcome to the beatsaver-api-wrapper wiki! Here you can find all the documentation for beatsaver-api-wrapper. **If you find something wrong with the documentation or want some more info on methods or other stuff you can open an issue, create a [discussion](https://github.com/martin0300/beatsaver-api-wrapper/discussions) or [contact me](#contact-info).**
 
+# Installation
+
+The package is available on npm. You can install it using this command:
+
+```bash
+npm install beatsaver-api-wrapper
+```
+
 # Example
 
-**The `index.mjs` import will be changed once the library is published on npm!**
-
 ```js
-import BeatSaverAPI from "./index.mjs";
+import BeatSaverAPI from "beatsaver-api-wrapper";
 
 var bsAPI = new BeatSaverAPI("bsAPIExample/1.0");
 
